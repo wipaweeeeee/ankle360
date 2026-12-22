@@ -24,6 +24,7 @@ export const MARKS = {
   linked: 'Logo 8, linked eyes centred',
   orbits: 'Logo 9, layered ring',
   stacked: 'Logo 10, stacked rings',
+  split: 'Logo 11, sliced 360',
 };
 export const MODES = {
   solid: 'Solid',
