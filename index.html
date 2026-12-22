@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ankle360 playground</title>
+    <meta
+      name="description"
+      content="Interactive 3D playground for the Ankle360 product: spin it, restyle it, try logos and export stills."
+    />
+    <!-- Asks search engines not to list this page. Remove the line below when the product is public. -->
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <main id="stage" tabindex="0" aria-label="3D model. Drag to spin, arrow keys also turn it.">
+      <div id="load">Loading the model</div>
+      <div id="tip">Drag to spin, scroll to zoom, right-drag to move, shift-drag to roll</div>
+    </main>
+    <aside>
+      <h1>Ankle360</h1>
+      <div class="g" id="looks"></div>
+      <h2>Logo</h2>
+      <label class="c"><input type="checkbox" id="logo" />Show logo on top</label>
+      <div id="lsize">
+        <div class="g" id="marks"></div>
+        <div class="g two" id="cuts"></div>
+        <label class="r">Size<input type="range" id="logoW" min="30" max="118" step="1" /></label>
+        <label class="r" id="ldep"
+          >Depth<input type="range" id="depth" min=".2" max="1.3" step=".05"
+        /></label>
+        <label class="c" id="lfill"><input type="checkbox" id="fill" />Fill with logo colour</label>
+      </div>
+      <h2>Show as</h2>
+      <div class="g two" id="modes"></div>
+      <div id="lineopts">
+        <label class="r">Line weight<input type="range" id="weight" min=".5" max="8" step=".1" /></label>
+        <label class="r">See-through<input type="range" id="ghost" min="0" max="1" step=".01" /></label>
+        <label class="c"><input type="checkbox" id="edges" />Edges</label>
+        <label class="c"><input type="checkbox" id="sil" />Outline of curved surfaces</label>
+        <label class="c"><input type="checkbox" id="seams" />Extra construction lines</label>
+      </div>
+      <h2>Colour</h2>
+      <div id="cols">
+        <label>Body<input type="color" id="body" /></label
+        ><label>Ridges<input type="color" id="ridgeC" /></label
+        ><label>Centre<input type="color" id="centreC" /></label
+        ><label>Lines<input type="color" id="line" /></label
+        ><label>Logo<input type="color" id="logoC" /></label
+        ><label>Ground<input type="color" id="ground" /></label>
+      </div>
+      <div class="g" style="margin-top: 8px; grid-template-columns: minmax(0, 1fr)">
+        <button id="match">Match all parts to body</button>
+      </div>
+      <h2>View</h2>
+      <div class="g" id="views"></div>
+      <label class="r">Pull apart<input type="range" id="explode" min="0" max="1" step=".005" /></label>
+      <label class="r">Perspective<input type="range" id="fov" min="1" max="90" step="1" /></label>
+      <label class="r">Auto-spin<input type="range" id="spin" min="-1" max="1" step=".05" /></label>
+      <label class="r">Light direction<input type="range" id="light" min="0" max="6.28" step=".05" /></label>
+      <h2>Export this view</h2>
+      <label class="c"><input type="checkbox" id="clear" />Transparent background (PNG)</label>
+      <div class="g two">
+        <button id="svg">SVG lines</button><button id="png">PNG, 4096 px</button
+        ><button id="copy">Copy SVG</button><button id="glb">GLB model</button>
+      </div>
+      <p id="msg" role="status"></p>
+      <h2>Parts, bottom to top</h2>
+      <div id="parts"></div>
+    </aside>
+  </body>
+</html>
